@@ -3,7 +3,7 @@ package {{.PkgName}}
 import (
 	"net/http"
 	{{.ImportPackages}}
-	"gitea.bluettipower.com/bluettipower/zerocommon/response"
+	"giteajf2xy20t26dinz.essmonitor.com/bluettipower/zerocommon/response"
 	"github.com/zeromicro/go-zero/rest/httpx"
 )
 

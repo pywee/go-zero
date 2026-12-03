@@ -4,8 +4,8 @@ package model
     "context"
 
     "github.com/jinzhu/copier"
-    "gitea.bluettipower.com/bluettipower/zerocommon/converters"
-    "gitea.bluettipower.com/bluettipower/zerocommon/where"
+    "giteajf2xy20t26dinz.essmonitor.com/bluettipower/zerocommon/converters"
+    "giteajf2xy20t26dinz.essmonitor.com/bluettipower/zerocommon/where"
     "github.com/zeromicro/go-zero/core/stores/cache"
     "github.com/zeromicro/go-zero/core/stores/monc"
     "go.mongodb.org/mongo-driver/bson"
@@ -14,8 +14,8 @@ package model
 
     "github.com/jinzhu/copier"
     "go.mongodb.org/mongo-driver/bson"
-    "gitea.bluettipower.com/bluettipower/zerocommon/converters"
-    "gitea.bluettipower.com/bluettipower/zerocommon/where"
+    "giteajf2xy20t26dinz.essmonitor.com/bluettipower/zerocommon/converters"
+    "giteajf2xy20t26dinz.essmonitor.com/bluettipower/zerocommon/where"
     "github.com/zeromicro/go-zero/core/stores/mon"
 {{end}}
 
