@@ -96,9 +96,6 @@ func (b *customBaseModel) QueryListCache(ctx context.Context, key, ql string, ar
 	if ok, _ := rdsCli.GetCache(ckey, &ret); ok {
 		return ret, nil
 	}
-	if ok, _ := rdsCli.GetCache(ckey, &ret); ok {
-		return ret, nil
-	}
 
 	if ret, err = b.QueryList(ql, args...); err != nil {
 		return nil, err
@@ -221,6 +218,20 @@ func (m *customBaseModel) UpdateByWhere(ctx context.Context, data map[string]any
 
 	key := fmt.Sprintf("model:site:%s:%s:*", parseContext(ctx).Domain, m.table)
 	m.rds.DelCache(key)
+
+	return ret.RowsAffected, ret.Error
+}
+
+// UpdateByWhereNoCache 根据条件批量更新不删除缓存
+func (m *customBaseModel) UpdateByWhereNoCache(ctx context.Context, data map[string]any, where string, args ...any) (int64, error) {
+	if m.table == "" {
+		return 0, fmt.Errorf("table name is empty")
+	}
+
+	if _, ok := data["updateTs"]; !ok {
+		data["updateTs"] = time.Now().Unix()
+	}
+	ret := m.c.Table(m.table).Where(where, args...).Updates(data)
 
 	return ret.RowsAffected, ret.Error
 }

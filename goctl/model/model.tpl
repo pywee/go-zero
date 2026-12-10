@@ -35,6 +35,7 @@ type (
 		DeleteByWhere(context.Context, string, ...any) (int64, error)
 		Update(context.Context, *{{.upperStartCamelObject}}) error
 		UpdateByWhere(context.Context, map[string]any, string, ...any) (int64, error)
+		UpdateByWhereNoCache(context.Context, map[string]any, string, ...any) (int64, error)
 		Count(string, ...any) int64
 		Sum(string, string, ...any) int64
 	}
